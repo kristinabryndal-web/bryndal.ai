@@ -515,6 +515,13 @@
     if (i >= 0 && !G.cur.hidden.has(G.cur.opts[i])) choose(i);
   });
 
+  // A launcher may hand us a one-time sign-in token (?t=…). We don't need it, and it must
+  // never ride along in a challenge link someone shares, so drop it from the address bar.
+  (() => {
+    const u = new URL(location.href);
+    if (u.searchParams.has("t")) { u.searchParams.delete("t"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
+  })();
+
   if (!Q.length) { $app.innerHTML = `<div class="card setup"><h2>No questions loaded</h2><p class="muted">questions.js is missing.</p></div>`; return; }
   home();
 })();
